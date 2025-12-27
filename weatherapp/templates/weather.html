@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body 
+    {% if image_url %}
+        style="
+            background-image: url('{{ image_url }}'); 
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        "
+    {% endif %}
+>
+
+    <div class="container" style="background: rgba(255, 255, 255, 0.85); padding: 20px; border-radius: 15px;">
+
+        <h1>Weather App</h1>
+
+        <!-- Search Form -->
+        <div class="form">
+            <form method="post">
+                {% csrf_token %}
+                <input type="text" name="city" placeholder="Enter city" required>
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <!-- Weather Result -->
+        <div class="weather">
+            {% if weather_data %}
+                <div class="left">
+                    <h2>{{ weather_data.city }}</h2>
+                    <h3>Temperature: {{ weather_data.temperature }}°C</h3>
+                </div>
+
+                <div class="right">
+                    <div class="icon">
+                        <p><img src="https://openweathermap.org/img/w/{{ weather_data.icon }}.png"></p>
+                    </div>
+                    <div class="condition">
+                        <p>Description: {{ weather_data.description }}</p>
+                        <p>Date: {{ weather_data.day }}</p>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Error Message -->
+        <div class="error">
+            {% if error %}
+                <p style="color: red;">{{ error }}</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+</body>
+</html>
